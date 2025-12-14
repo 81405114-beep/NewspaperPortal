@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} | Newspaper{% endblock %}
+
+{% block content %}
+  <div class="grid">
+    <article class="card">
+      <h1 class="page-title">{{ article.title }}</h1>
+      <div class="meta">By <b>{{ article.author }}</b> • {{ article.date }}</div>
+
+      <div style="margin-top:14px; font-size:15px;">
+        {{ article.body|linebreaks }}
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="{% url 'article_list' %}">Back</a>
+        {% if user == article.author %}
+          <a class="btn" href="{% url 'article_edit' article.pk %}">Edit</a>
+          <a class="btn btn-danger" href="{% url 'article_delete' article.pk %}">Delete</a>
+        {% endif %}
+      </div>
+    </article>
+
+    <aside class="card">
+      <div class="side-title">Quick Links</div>
+      <p class="meta">Edit/Delete is allowed only for the author.</p>
+      <div class="actions">
+        {% if user.is_authenticated %}
+          <a class="btn btn-primary" href="{% url 'article_new' %}">+ New Article</a>
+        {% else %}
+          <a class="btn btn-primary" href="{% url 'login' %}">Login</a>
+        {% endif %}
+      </div>
+    </aside>
+  </div>
+{% endblock %}

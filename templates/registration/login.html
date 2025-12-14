@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+  <div class="card" style="max-width:520px; margin: 18px auto;">
+    <h1 class="page-title">Login</h1>
+
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Login</button>
+        <a class="btn" href="{% url 'article_list' %}">Back</a>
+      </div>
+    </form>
+  </div>
+{% endblock %}

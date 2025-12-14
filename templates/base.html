@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Newspaper{% endblock %}</title>
+  <style>
+    :root{
+      --bg:#f6f7fb; --card:#ffffff; --text:#1f2937; --muted:#6b7280;
+      --primary:#2563eb; --primary-dark:#1d4ed8; --accent:#f59e0b;
+      --danger:#dc2626; --border:#e5e7eb; --shadow:0 10px 24px rgba(0,0,0,.08);
+      --radius:14px;
+    }
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+    a{color:var(--primary);text-decoration:none;} a:hover{text-decoration:underline;}
+    .container{width:min(1100px,92%);margin:0 auto;padding:18px 0 40px;}
+    .topbar{background:linear-gradient(90deg,var(--primary),#7c3aed);color:#fff;padding:14px 0;box-shadow:var(--shadow);}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px;font-size:20px;}
+    .badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px;font-size:12px;}
+    .nav{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+    .nav a{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;padding:7px 12px;border-radius:999px;font-size:13px;}
+    .nav a:hover{text-decoration:none;background:rgba(255,255,255,.20);}
+    .btn{display:inline-block;padding:9px 12px;border-radius:10px;border:1px solid var(--border);background:#fff;color:var(--text);font-size:14px;cursor:pointer;}
+    .btn-primary{background:var(--primary);border-color:var(--primary);color:#fff;} .btn-primary:hover{background:var(--primary-dark);text-decoration:none;}
+    .btn-danger{background:var(--danger);border-color:var(--danger);color:#fff;}
+    .grid{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px;}
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.05);}
+    h1,h2,h3{margin:0 0 10px;line-height:1.2;}
+    .page-title{font-size:22px;font-weight:800;margin:0;}
+    .article{border-bottom:1px dashed var(--border);padding:14px 0;}
+    .article:last-child{border-bottom:none;}
+    .article-title{font-size:18px;font-weight:800;margin:0;}
+    .meta{color:var(--muted);font-size:12px;margin-top:6px;}
+    .excerpt{margin-top:8px;font-size:14px;color:#374151;}
+    .side-title{font-size:14px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;}
+    .pill{display:inline-block;background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:6px 10px;border-radius:999px;font-size:12px;margin:4px 6px 0 0;}
+    input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--border);font-size:14px;background:#fff;}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+    footer{margin-top:18px;color:var(--muted);font-size:12px;text-align:center;}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="brand">Daily Portal <span class="badge">Beginner Django</span></div>
+        <div>
+          {% if user.is_authenticated %}
+            <span style="margin-right:10px;">Hi, <b>{{ user.username }}</b></span>
+            <form action="{% url 'logout' %}" method="post" style="display:inline;">
+              {% csrf_token %}
+              <button class="btn" type="submit">Logout</button>
+            </form>
+            <a class="btn btn-primary" href="{% url 'article_new' %}">+ New Article</a>
+          {% else %}
+            <a class="btn btn-primary" href="{% url 'login' %}">Login</a>
+          {% endif %}
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="{% url 'article_list' %}">Home</a>
+        <a href="{% url 'article_list' %}">Campus</a>
+        <a href="{% url 'article_list' %}">Tech</a>
+        <a href="{% url 'article_list' %}">Sports</a>
+        <a href="{% url 'article_list' %}">Culture</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+    <footer>Made with Django • Simple News Portal UI for beginners</footer>
+  </main>
+</body>
+</html>

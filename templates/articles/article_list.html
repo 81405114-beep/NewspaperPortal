@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Home | Newspaper{% endblock %}
+
+{% block content %}
+  <div class="grid">
+    <section class="card">
+      <h1 class="page-title">Top Stories</h1>
+      <p class="meta">Latest updates from your Django Newspaper app.</p>
+
+      {% for article in articles %}
+        <div class="article">
+          <h2 class="article-title">
+            <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
+          </h2>
+          <div class="meta">By <b>{{ article.author }}</b> • {{ article.date }}</div>
+          <div class="excerpt">{{ article.body|truncatechars:220 }}</div>
+        </div>
+      {% empty %}
+        <p>No articles yet. {% if user.is_authenticated %}Create your first one using "New Article".{% endif %}</p>
+      {% endfor %}
+    </section>
+
+    <aside class="card">
+      <div class="side-title">Sections</div>
+      <span class="pill">Breaking</span>
+      <span class="pill">Campus</span>
+      <span class="pill">Technology</span>
+      <span class="pill">Sports</span>
+      <span class="pill">Culture</span>
+
+      <hr style="border:0;border-top:1px solid var(--border); margin:14px 0;">
+
+      <div class="side-title">Beginner Notes</div>
+      <p class="meta">
+        This sidebar is static to keep it simple. Later you can create a Category model.
+      </p>
+    </aside>
+  </div>
+{% endblock %}
